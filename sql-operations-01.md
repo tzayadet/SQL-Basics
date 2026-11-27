@@ -1,6 +1,6 @@
 # Día 1 – Operación SQL Básico: Reconocimiento de Base de Datos
 
-## 🎯 Objetivos del día
+## Objetivos del día
 1. Comprender estructura de tablas y relaciones.
 2. Ejecutar consultas SELECT simples.
 3. Aprender filtrado básico con `WHERE`.
@@ -8,7 +8,7 @@
 
 ---
 
-## 🔹 Misión 1: Reconocer agentes activos
+## Misión 1: Reconocer agentes activos
 
 **Escenario:**  
 Eres la analista asignada a la unidad. Necesitas identificar todos los agentes activos en tu base de datos para reportar.
@@ -41,7 +41,7 @@ Interrogatorio sorpresa:
 ¿Qué pasa si ejecutas SELECT codename, rank WHERE active = true;?
 ¿Qué columna usarías para ordenar por antigüedad de reclutamiento?
 
-🔹 Misión 2: Misiones activas
+ Misión 2: Misiones activas
 Escenario:
 Debes entregar la lista de misiones actualmente activas para priorizar recursos.
 
@@ -66,7 +66,7 @@ Interrogatorio sorpresa:
 
 ¿Qué diferencias hay entre WHERE y HAVING?
 
-🔹 Misión 3: Registro y reporte
+ Misión 3: Registro y reporte
 Escenario:
 Registrarás los hallazgos en logs como si fueras parte de HUMINT operando en terreno.
 
@@ -89,7 +89,7 @@ Interrogatorio sorpresa:
 
 ¿Cómo evitarías errores de FK en producción?
 
-🔹 Reto sorpresa del día
+ Reto sorpresa del día
 “Quiero que me entregues solo codenames de agentes activos que hayan sido reclutados después del 01-01-2025, ordenados por rango descendente. Sin fallo.”
 
 Comando:
@@ -101,13 +101,13 @@ WHERE active = true AND recruited_date > '2025-01-01'
 ORDER BY rank DESC;
 ```
 
-🔹 Debrief del día
+ Debrief del día
 
-- ✅ Entiendes SELECT básico
-- ✅ Sabes filtrar con WHERE
-- ✅ Puedes ordenar resultados
-- ✅ Insertas registros en logs
-- ✅ Puedes responder preguntas sorpresa
+-  Entiendes SELECT básico
+-  Sabes filtrar con WHERE
+-  Puedes ordenar resultados
+-  Insertas registros en logs
+-  Puedes responder preguntas sorpresa
   
 - ¿Cuál fue la columna más crítica hoy y por qué?
 

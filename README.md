@@ -1,57 +1,45 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/DATABASES-SQL_BASICS-101010?style=for-the-badge&labelColor=050805&color=00FF41" alt="SQL Basics"/>
-  <img src="https://img.shields.io/badge/RELATIONAL-QUERY_PRACTICE-101010?style=for-the-badge&logo=postgresql&logoColor=00FF41" alt="SQL"/>
-</p>
+<p align="center"><a href="docs/index.html"><img src="https://raw.githubusercontent.com/tzayadet/CTF/main/docs/assets/ctf-arena.png?v=embroidered" alt="Bandera morada y radar de la serie CTF Arena" width="100%"></a></p>
 
-# SQL Basics
-
-SQL notes and introductory exercises covering relational queries, filtering, ordering and data aggregation.
+<h1 align="center">SQL Basics</h1>
 
 <p align="center">
-  <a href="docs/index.html"><strong>SHOWCASE SOURCE</strong></a> ·
-  <a href="https://github.com/tzayadet/SQL-Basics"><strong>SOURCE CODE</strong></a> · <sub>PAGES ACTIVATION REQUIRED</sub>
+  <a href="docs/index.html"><img src="https://img.shields.io/badge/Ver-Portada-CCFA59?style=for-the-badge&amp;labelColor=161322" alt="Ver el HTML"></a>
+  <a href="https://tzayadet.github.io/CTF/"><img src="https://img.shields.io/badge/Serie-CTF%20Arena-BE9BFC?style=for-the-badge&amp;labelColor=161322" alt="CTF Arena"></a>
 </p>
 
-[![GitHub Pages](https://github.com/tzayadet/SQL-Basics/actions/workflows/pages.yml/badge.svg)](https://github.com/tzayadet/SQL-Basics/actions/workflows/pages.yml)
+Reuní apuntes y consultas para practicar filtros, ordenación y operaciones sobre datos de ejemplo.
 
-## Contents
+## Apuntes y ejercicios
 
-- [SQL notes](apuntes-sql.md): syntax notes and quick reference.
-- [WHERE and ORDER BY](sql-basics-where-order-by.sql): introductory filtering and sorting exercise.
-- [SQL operations 01](sql-operations-01.md) and [SQL operations 02](sql-operations-02.md): additional notes and exercises.
+| Práctica | Objetivo | Archivo |
+| --- | --- | --- |
+| Apuntes de SQL | Consulto la sintaxis y repaso cómo se combinan las cláusulas. | [Ver](apuntes-sql.md) |
+| Filtrado por edad | Devuelve todas las columnas de las personas mayores de 50 años. | [Ver](sql-basics-where-order-by.sql) |
+| Operaciones SQL I | Agrupé las consultas por operación para revisar sus resultados. | [Ver](sql-operations-01.md) |
+| Operaciones SQL II | Continué la práctica con consultas y operaciones relacionales. | [Ver](sql-operations-02.md) |
 
-More focused exercises remain in their own repositories to avoid divergent copies:
+## Pasos
 
-- [SQL Lost at SQL](https://github.com/tzayadet/SQL-Lost-at-SQL)
+1. Elijo las columnas que necesito.
+2. Aplico filtros y ordeno el resultado.
+3. Contrasto las filas devueltas con el enunciado.
+
+**Herramientas.** Motor SQL y esquema de práctica.
+
+## Código
+
+```sql
+SELECT *
+FROM people
+WHERE age > 50
+ORDER BY age DESC;
+```
+
+## Prácticas relacionadas
+
 - [SQL Police Department](https://github.com/tzayadet/SQL-Police-Department)
+- [Lost at SQL](https://github.com/tzayadet/SQL-Lost-at-SQL)
 
-## Topics
+## Licencia
 
-- SELECT, WHERE and ORDER BY.
-- DISTINCT and logical operators.
-- Aggregate functions.
-- GROUP BY and HAVING.
-- Querying and analysing relational datasets.
-
-## Run the exercises
-
-Execute each query against the schema specified by its exercise in a compatible relational database management system. This repository contains notes and queries, not a complete database instance.
-
-## Technology
-
-- SQL
-- Relational databases
-
-## Showcase and deployment
-
-The static showcase source is in `docs/`; GitHub Pages activation is required before it can be viewed publicly. It displays sample queries and links to study notes; it does not execute SQL in the browser.
-
-The Pages workflow is defined in `.github/workflows/pages.yml` and publishes the static showcase.
-
-## Scope
-
-This is a learning repository. Query examples may require adaptation to the SQL dialect and schema used by a specific database.
-
-## License
-
-See [LICENSE](LICENSE).
+Consulta [LICENSE](LICENSE).

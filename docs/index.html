@@ -1,7 +1,39 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SQL Basics: apuntes y consultas de práctica sobre SELECT, WHERE, ORDER BY y operaciones relacionales."><title>SQL Basics | Query Practice</title><style>
-:root{color-scheme:dark;--bg:#0d131b;--panel:#151f2b;--line:#2c3c4d;--text:#e7edf4;--muted:#9cabb9;--accent:#80c9e8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0,#18354a,transparent 40%),var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:64px 24px}.eyebrow{font:600 12px ui-monospace,monospace;letter-spacing:.16em;color:var(--accent)}h1{font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:-.05em;margin:14px 0}p{color:var(--muted)}section{margin:26px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}pre{overflow:auto;background:#090e14;border:1px solid var(--line);border-radius:8px;padding:18px;color:var(--accent)}a{color:var(--accent)}.links{display:flex;flex-wrap:wrap;gap:18px}footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-</style></head><body><main><div class="eyebrow">SQL · RELATIONAL DATABASES · QUERY PRACTICE</div><h1>SQL Basics</h1><p>Apuntes y consultas introductorias para practicar selección, filtros, ordenación y operaciones sobre bases de datos relacionales.</p><section><div class="eyebrow">01 / SELECT + WHERE + ORDER BY</div><h2>Filtrar y ordenar registros</h2><pre><code>SELECT *
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d19">
+  <meta name="description" content="Reuní apuntes y consultas para practicar filtros, ordenación y operaciones sobre datos de ejemplo.">
+  <title>SQL Basics · Tzayadet</title>
+  <style>:root{color-scheme:dark;--ink:#100d19;--panel:#191526;--line:#554467;--text:#f5eefb;--muted:#c6b9d3;--lime:#c9fa58;--violet:#be9bfc;--mono:"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:5rem}body{margin:0;background:radial-gradient(ellipse at 80% 5%,#251b37,transparent 32rem),var(--ink);color:var(--text);font:1rem/1.55 system-ui,sans-serif}a{color:var(--lime);text-underline-offset:.24em}a:focus-visible,summary:focus-visible,pre:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.wrap{width:min(100% - 2rem,76rem);margin-inline:auto}.bar{border-bottom:1px solid var(--line);background:#100d19}.bar .wrap{display:flex;gap:1rem;min-height:3.9rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand,.bar a{font:700 .78rem/1.4 var(--mono)}.brand{color:var(--text)}.brand b{color:var(--lime);border:1px solid #77854c;padding:.28rem .38rem;margin-right:.45rem}.bar nav{display:flex;gap:.85rem}.bar nav a{color:var(--muted)}.bar nav a:hover{color:var(--lime)}
+.hero{margin-top:1.15rem;position:relative;padding:clamp(1.4rem,4vw,3.5rem);min-height:clamp(17rem,30vw,27rem);display:grid;align-content:center;border:1px solid var(--line);border-bottom-color:#b2d24e;background:linear-gradient(90deg,#100a1ae8,#100a1ac7 43%,#100a1a21 85%),url("https://raw.githubusercontent.com/tzayadet/CTF/main/docs/assets/ctf-arena.png?v=embroidered") 76% center/cover #170f23}
+.hero::after{content:"";position:absolute;inset:.5rem;pointer-events:none;background:linear-gradient(var(--lime),var(--lime)) top left/1.45rem 2px,linear-gradient(var(--lime),var(--lime)) top left/2px 1.45rem,linear-gradient(var(--violet),var(--violet)) bottom right/1.45rem 2px,linear-gradient(var(--violet),var(--violet)) bottom right/2px 1.45rem;background-repeat:no-repeat}
+.kicker{font:700 .75rem/1.45 var(--mono);color:var(--violet);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .45rem}.hero h1{font:800 clamp(2.65rem,6.1vw,6.4rem)/.97 "Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase;margin:0 0 .8rem;max-width:14ch;overflow-wrap:anywhere}.hero p:last-child{margin:0;max-width:56ch;color:#ece2f6}
+.main{padding-block:2rem}.main h2{margin:.3rem 0 1rem;padding-bottom:.48rem;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.entry,.notes{background:linear-gradient(145deg,#261e35,#171423);border:1px solid var(--line);border-left:2px solid var(--lime);padding:1rem;min-width:0}.entry h3{margin:.15rem 0 .6rem;color:var(--text);font-size:1.15rem}.entry p,.notes p{margin:.45rem 0;color:var(--muted)}.entry b{color:var(--text)}.entry a{display:inline-block;margin-top:.45rem}.entry details{margin-top:.6rem}.entry summary{cursor:pointer;color:var(--violet);font:700 .8rem/1.5 var(--mono)}pre{overflow:auto;margin:.6rem 0;background:#0d0b15;border:1px solid var(--line);padding:.7rem .8rem;color:#ddedac;font:.83rem/1.55 var(--mono);white-space:pre}.notes{margin-top:1rem}.footer{padding:1rem 0 1.6rem;border-top:1px solid var(--line);color:var(--muted);font:.82rem/1.45 var(--mono)}@media(max-width:43rem){.hero{min-height:19rem;background-position:78% center}.grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="bar"><div class="wrap">
+    <span class="brand"><b aria-hidden="true">&gt;_</b> TZAYADET</span>
+    <nav aria-label="Navegación"><a href="#contenido">Apuntes y ejercicios</a><a href="https://tzayadet.github.io/CTF/">CTF Arena</a><a href="https://github.com/tzayadet/SQL-Basics">GitHub</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="titulo"><p class="kicker">Consultas relacionales</p><h1 id="titulo">SQL Basics</h1><p>Reuní apuntes y consultas para practicar filtros, ordenación y operaciones sobre datos de ejemplo.</p></section>
+    <section class="main" id="contenido" aria-labelledby="catalogo"><h2 id="catalogo">Apuntes y ejercicios</h2>
+      <div class="grid">
+        <article class="entry"><h3>Apuntes de SQL</h3><p>Consulto la sintaxis y repaso cómo se combinan las cláusulas.</p><a href="https://github.com/tzayadet/SQL-Basics/blob/main/apuntes-sql.md" aria-label="Ver Apuntes de SQL">Ver</a></article>
+        <article class="entry"><h3>Filtrado por edad</h3><p><b>Enunciado.</b> Devuelve todas las columnas de las personas mayores de 50 años.</p><details><summary>Código</summary><pre tabindex="0"><code>SELECT *
 FROM people
-WHERE age > 50
-ORDER BY age DESC;</code></pre><p>Ejemplo de consulta para recuperar personas mayores de 50 años y ordenar los resultados por edad descendente.</p><a href="https://github.com/tzayadet/SQL-Basics/blob/main/sql-basics-where-order-by.sql">Ver consulta SQL</a></section><section><h2>Material de estudio</h2><ul><li><a href="https://github.com/tzayadet/SQL-Basics/blob/main/apuntes-sql.md">Apuntes SQL</a></li><li><a href="https://github.com/tzayadet/SQL-Basics/blob/main/sql-operations-01.md">Operaciones SQL 01</a></li><li><a href="https://github.com/tzayadet/SQL-Basics/blob/main/sql-operations-02.md">Operaciones SQL 02</a></li></ul></section><section><h2>Otros ejercicios</h2><div class="links"><a href="https://github.com/tzayadet/SQL-Lost-at-SQL">Lost at SQL</a><a href="https://github.com/tzayadet/SQL-Police-Department">SQL Police Department</a></div></section><footer>La página es una muestra estática. Las consultas requieren un motor SQL y el esquema correspondiente.</footer></main></body></html>
+WHERE age &gt; 50
+ORDER BY age DESC;</code></pre></details><a href="https://github.com/tzayadet/SQL-Basics/blob/main/sql-basics-where-order-by.sql" aria-label="Ver Filtrado por edad">Ver</a></article>
+        <article class="entry"><h3>Operaciones SQL I</h3><p>Agrupé las consultas por operación para revisar sus resultados.</p><a href="https://github.com/tzayadet/SQL-Basics/blob/main/sql-operations-01.md" aria-label="Ver Operaciones SQL I">Ver</a></article>
+        <article class="entry"><h3>Operaciones SQL II</h3><p>Continué la práctica con consultas y operaciones relacionales.</p><a href="https://github.com/tzayadet/SQL-Basics/blob/main/sql-operations-02.md" aria-label="Ver Operaciones SQL II">Ver</a></article>
+      </div>
+      <section class="notes" aria-labelledby="pasos"><h2 id="pasos">Pasos</h2><ol><li>Elijo las columnas que necesito.</li><li>Aplico filtros y ordeno el resultado.</li><li>Contrasto las filas devueltas con el enunciado.</li></ol><p><b>Herramientas.</b> Motor SQL y esquema de práctica.</p></section>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><a href="https://github.com/tzayadet">Tzayadet</a></div></footer>
+</body>
+</html>

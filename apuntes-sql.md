@@ -206,7 +206,7 @@ WHERE mission_id = 2;
 DELETE FROM logs
 WHERE log_time < '2024-01-01';
 
--- ⚠️ Recomendación operativa:
+--  Recomendación operativa:
 -- Siempre haz SELECT antes de un UPDATE o DELETE para validar qué afectas.
 -- En pruebas, usa: BEGIN; ... ROLLBACK;
 
